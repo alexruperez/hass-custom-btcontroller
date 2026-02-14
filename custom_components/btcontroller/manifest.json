@@ -1,0 +1,11 @@
+{
+  "domain": "btcontroller",
+  "name": "Bluetooth Controller",
+  "version": "0.1.0",
+  "documentation": "https://github.com/nijssen/hass-custom-btcontroller",
+  "issue_tracker": "https://github.com/nijssen/hass-custom-btcontroller/issues",
+  "codeowners": ["@nijssen"],
+  "config_flow": true,
+  "dependencies": ["bluetooth"],
+  "iot_class": "local_push"
+}

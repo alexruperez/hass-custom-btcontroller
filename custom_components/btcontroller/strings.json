@@ -1,0 +1,43 @@
+{
+  "config": {
+    "flow_title": "Bluetooth Controller",
+    "step": {
+      "user": {
+        "title": "Scan for controllers",
+        "description": "Turn on your controller so it starts advertising, then continue.",
+        "data": {
+          "scan_seconds": "Scan wait time (seconds)"
+        }
+      },
+      "select": {
+        "title": "Select controller",
+        "description": "Choose a discovered controller and detection settings.",
+        "data": {
+          "mac_address": "Controller",
+          "min_rssi": "Minimum RSSI (dBm)",
+          "unavailable_timeout": "Turn OFF after inactivity (seconds)",
+          "scan_seconds": "Rescan wait time (seconds)"
+        }
+      }
+    },
+    "error": {
+      "device_not_available": "The selected controller is no longer available.",
+      "no_devices_found": "No BLE advertisements found yet. Keep the controller active and scan again."
+    },
+    "abort": {
+      "already_configured": "This controller is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Bluetooth Controller options",
+        "data": {
+          "min_rssi": "Minimum RSSI (dBm)",
+          "unavailable_timeout": "Turn OFF after inactivity (seconds)",
+          "name": "Custom display name"
+        }
+      }
+    }
+  }
+}
