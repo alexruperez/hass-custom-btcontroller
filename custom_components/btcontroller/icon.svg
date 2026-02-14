@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Bluetooth Controller icon">
+  <rect width="256" height="256" rx="40" fill="#0B132B"/>
+  <path d="M128 36v184l52-46-34-34 34-34-52-46zm0 44 26 22-26 26V80zm0 48 26 26-26 22v-48z" fill="#5BC0BE"/>
+  <circle cx="72" cy="128" r="14" fill="#3A506B"/>
+  <circle cx="184" cy="128" r="14" fill="#3A506B"/>
+</svg>

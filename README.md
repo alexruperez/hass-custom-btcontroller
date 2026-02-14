@@ -2,6 +2,11 @@
 
 Home Assistant custom integration to detect Bluetooth controller presence using passive BLE advertisements.
 
+![Bluetooth Controller Logo](custom_components/btcontroller/logo.svg)
+
+## HACS
+[![Open your Home Assistant instance and open the HACS add repository dialog for this integration.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=joeblack2k&repository=hass-custom-btcontroller&category=integration)
+
 ## Features
 - ConfigFlow onboarding in Home Assistant UI.
 - Device selection from discovered BLE advertisements.
@@ -18,6 +23,16 @@ Home Assistant custom integration to detect Bluetooth controller presence using 
 - `custom_components/btcontroller/binary_sensor.py`
 - `custom_components/btcontroller/const.py`
 - `custom_components/btcontroller/strings.json`
+- `custom_components/btcontroller/icon.svg`
+- `custom_components/btcontroller/logo.svg`
+- `custom_components/btcontroller/thumb.svg`
+
+## Installation (HACS)
+1. Open HACS.
+2. Click the 3-dot menu -> `Custom repositories`.
+3. Add `https://github.com/joeblack2k/hass-custom-btcontroller` as category `Integration`.
+4. Install `Bluetooth Controller`.
+5. Restart Home Assistant.
 
 ## Installation (manual)
 1. Copy `custom_components/btcontroller` to your HA `/config/custom_components/` directory.
@@ -45,9 +60,8 @@ The integration creates one binary sensor per configured controller:
   - `unavailable_timeout`
 
 ## Technical Notes
-- Uses Home Assistant Bluetooth callback registration with `PASSIVE` scanning mode.
-- Keeps CPU and adapter overhead low by reacting to already available BLE traffic.
-- Uses Home Assistant bluetooth cache for device listing.
+- Uses an active scan window during onboarding, then passive callbacks for runtime presence updates.
+- Uses Home Assistant Bluetooth callbacks and cache for low-overhead detection.
 
 ## Development and Tests
 Run tests with `uv`:
@@ -56,7 +70,7 @@ Run tests with `uv`:
 uv run --with pytest --with homeassistant --with aiousbwatcher --with pyserial pytest -q
 ```
 
-Current status: `6 passed`.
+Current status: `14 passed`.
 
 ## Limitations
 - OUI vendor fallback mapping is intentionally small in v0.1.0.
@@ -65,3 +79,6 @@ Current status: `6 passed`.
 
 ## License
 MIT
+
+## Acknowledgements
+- Big thanks to **Notorious** for always listening to my endless AI rambling.

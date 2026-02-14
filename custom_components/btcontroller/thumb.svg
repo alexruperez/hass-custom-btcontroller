@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Bluetooth Controller thumbnail">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="100%" stop-color="#1C2541"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg)"/>
+  <rect x="40" y="40" width="180" height="280" rx="28" fill="#0B132B"/>
+  <path d="M130 78v204l58-50-38-38 38-38-58-50zm0 48 28 24-28 30v-54zm0 60 28 30-28 24v-54z" fill="#5BC0BE"/>
+  <text x="250" y="170" fill="#FFFFFF" font-size="44" font-family="Arial, Helvetica, sans-serif" font-weight="700">Bluetooth Controller</text>
+  <text x="250" y="214" fill="#B7C6D9" font-size="24" font-family="Arial, Helvetica, sans-serif">Fast BLE presence detection for gamepads</text>
+</svg>
