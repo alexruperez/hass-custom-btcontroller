@@ -3,26 +3,35 @@
     "flow_title": "Bluetooth Controller",
     "step": {
       "user": {
-        "title": "Scan for controllers",
-        "description": "Turn on your controller so it starts advertising, then continue.",
+        "title": "Find your controller",
+        "description": "Turn on your controller, wait a moment, then continue.",
         "data": {
-          "scan_seconds": "Scan wait time (seconds)"
+          "scan_seconds": "How long to scan (seconds)",
+          "show_all_devices": "Show all Bluetooth devices",
+          "target_mac": "Controller MAC address (optional)"
         }
       },
       "select": {
-        "title": "Select controller",
-        "description": "Choose a discovered controller and detection settings.",
+        "title": "Choose your controller",
+        "description": "Pick your controller and set detection options.",
         "data": {
           "mac_address": "Controller",
-          "min_rssi": "Minimum RSSI (dBm)",
-          "unavailable_timeout": "Turn OFF after inactivity (seconds)",
-          "scan_seconds": "Rescan wait time (seconds)"
+          "min_rssi": "Signal strength limit (RSSI)",
+          "unavailable_timeout": "Turn off after no signal (seconds)",
+          "scan_seconds": "Scan again for (seconds)",
+          "show_all_devices": "Show all Bluetooth devices",
+          "target_mac": "Controller MAC address (optional)",
+          "force_add_target": "Add this MAC address now"
         }
       }
     },
     "error": {
       "device_not_available": "The selected controller is no longer available.",
-      "no_devices_found": "No BLE advertisements found yet. Keep the controller active and scan again."
+      "no_devices_found": "No Bluetooth devices found yet. Keep your controller on and scan again.",
+      "no_controllers_found": "No game controller found. You can show all Bluetooth devices.",
+      "no_controllers_found_showing_all": "No game controller found. Showing all Bluetooth devices.",
+      "invalid_mac": "Wrong MAC format. Use AA:BB:CC:DD:EE:FF.",
+      "manual_mac_required": "Enter a MAC address first."
     },
     "abort": {
       "already_configured": "This controller is already configured."
@@ -31,10 +40,10 @@
   "options": {
     "step": {
       "init": {
-        "title": "Bluetooth Controller options",
+        "title": "Bluetooth Controller settings",
         "data": {
-          "min_rssi": "Minimum RSSI (dBm)",
-          "unavailable_timeout": "Turn OFF after inactivity (seconds)",
+          "min_rssi": "Signal strength limit (RSSI)",
+          "unavailable_timeout": "Turn off after no signal (seconds)",
           "name": "Custom display name"
         }
       }

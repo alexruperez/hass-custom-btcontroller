@@ -12,10 +12,14 @@ CONF_FRIENDLY_NAME = "friendly_name"
 CONF_MIN_RSSI = "min_rssi"
 CONF_UNAVAILABLE_TIMEOUT = "unavailable_timeout"
 CONF_SCAN_SECONDS = "scan_seconds"
+CONF_SHOW_ALL_DEVICES = "show_all_devices"
+CONF_TARGET_MAC = "target_mac"
+CONF_FORCE_ADD_TARGET = "force_add_target"
 
 DEFAULT_MIN_RSSI = -90
 DEFAULT_UNAVAILABLE_TIMEOUT = 30
-DEFAULT_SCAN_SECONDS = 7
+DEFAULT_SCAN_SECONDS = 20
+DEFAULT_TARGET_MAC = ""
 
 # Small lookup for common controller vendors by OUI prefix.
 OUI_VENDOR_MAP: dict[str, str] = {

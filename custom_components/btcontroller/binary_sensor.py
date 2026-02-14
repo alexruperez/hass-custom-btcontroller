@@ -58,8 +58,9 @@ class BTControllerPresenceBinarySensor(BinarySensorEntity):
         }
 
         self._is_on = False
-        self._last_seen: datetime | None = None
+        self._last_seen: datetime | float | None = None
         self._last_rssi: int | None = None
+        self._last_connectable: bool | None = None
         self._cancel_unavailable_timer = None
 
     @property
@@ -70,35 +71,49 @@ class BTControllerPresenceBinarySensor(BinarySensorEntity):
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return extra sensor attributes."""
+        if isinstance(self._last_seen, datetime):
+            last_seen_value: str | float | None = self._last_seen.isoformat()
+        else:
+            last_seen_value = self._last_seen
+
         return {
             "mac_address": self._address,
-            "last_seen": self._last_seen.isoformat() if self._last_seen else None,
+            "last_seen": last_seen_value,
             "last_rssi": self._last_rssi,
+            "last_connectable": self._last_connectable,
             "min_rssi": self._min_rssi,
             "unavailable_timeout": self._unavailable_timeout,
         }
 
     async def async_added_to_hass(self) -> None:
         """Register callbacks when entity is added."""
-        last_info = bluetooth.async_last_service_info(
-            self.hass, self._address, connectable=False
-        )
-        if last_info is not None and last_info.rssi >= self._min_rssi:
+        last_infos: list[bluetooth.BluetoothServiceInfoBleak] = []
+        for connectable in (False, True):
+            last_info = bluetooth.async_last_service_info(
+                self.hass, self._address, connectable=connectable
+            )
+            if last_info is not None and last_info.rssi >= self._min_rssi:
+                last_infos.append(last_info)
+
+        if last_infos:
+            latest_info = max(last_infos, key=lambda info: info.time)
             self._is_on = True
-            self._last_rssi = last_info.rssi
-            self._last_seen = last_info.time
+            self._last_rssi = latest_info.rssi
+            self._last_seen = latest_info.time
+            self._last_connectable = getattr(latest_info, "connectable", None)
             self._reset_unavailable_timer()
 
-        self.async_on_remove(
-            bluetooth.async_register_callback(
-                self.hass,
-                self._async_process_service_info,
-                bluetooth.BluetoothCallbackMatcher(
-                    address=self._address, connectable=False
-                ),
-                bluetooth.BluetoothScanningMode.PASSIVE,
+        for connectable in (False, True):
+            self.async_on_remove(
+                bluetooth.async_register_callback(
+                    self.hass,
+                    self._async_process_service_info,
+                    bluetooth.BluetoothCallbackMatcher(
+                        address=self._address, connectable=connectable
+                    ),
+                    bluetooth.BluetoothScanningMode.PASSIVE,
+                )
             )
-        )
 
     async def async_will_remove_from_hass(self) -> None:
         """Handle entity removal."""
@@ -117,6 +132,7 @@ class BTControllerPresenceBinarySensor(BinarySensorEntity):
         self._is_on = True
         self._last_rssi = service_info.rssi
         self._last_seen = service_info.time
+        self._last_connectable = getattr(service_info, "connectable", None)
         self._reset_unavailable_timer()
         self.async_write_ha_state()
 
