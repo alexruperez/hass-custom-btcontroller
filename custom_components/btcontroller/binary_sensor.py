@@ -103,17 +103,23 @@ class BTControllerPresenceBinarySensor(BinarySensorEntity):
             self._last_connectable = getattr(latest_info, "connectable", None)
             self._reset_unavailable_timer()
 
+        # Register both passive and active listeners for max reliability.
+        # Some controllers only show up consistently in one scanning mode.
         for connectable in (False, True):
-            self.async_on_remove(
-                bluetooth.async_register_callback(
-                    self.hass,
-                    self._async_process_service_info,
-                    bluetooth.BluetoothCallbackMatcher(
-                        address=self._address, connectable=connectable
-                    ),
-                    bluetooth.BluetoothScanningMode.PASSIVE,
+            for scanning_mode in (
+                bluetooth.BluetoothScanningMode.PASSIVE,
+                bluetooth.BluetoothScanningMode.ACTIVE,
+            ):
+                self.async_on_remove(
+                    bluetooth.async_register_callback(
+                        self.hass,
+                        self._async_process_service_info,
+                        bluetooth.BluetoothCallbackMatcher(
+                            address=self._address, connectable=connectable
+                        ),
+                        scanning_mode,
+                    )
                 )
-            )
 
     async def async_will_remove_from_hass(self) -> None:
         """Handle entity removal."""
@@ -126,13 +132,28 @@ class BTControllerPresenceBinarySensor(BinarySensorEntity):
         _change: bluetooth.BluetoothChange,
     ) -> None:
         """Process an incoming BLE advertisement packet."""
-        if service_info.rssi < self._min_rssi:
+        rssi = service_info.rssi
+        if rssi is not None and rssi < self._min_rssi:
             return
 
         self._is_on = True
-        self._last_rssi = service_info.rssi
+        self._last_rssi = rssi
         self._last_seen = service_info.time
         self._last_connectable = getattr(service_info, "connectable", None)
+
+        # Fire an event so automations can react immediately to the first packet.
+        if self.hass is not None:
+            self.hass.bus.async_fire(
+                "btcontroller_packet_detected",
+                {
+                    "entity_id": self.entity_id,
+                    "mac_address": self._address,
+                    "rssi": rssi,
+                    "connectable": self._last_connectable,
+                    "friendly_name": self._friendly_name,
+                },
+            )
+
         self._reset_unavailable_timer()
         self.async_write_ha_state()
 
